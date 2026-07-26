@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cinema-Hub- Cinema Secure Booking Hub</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+    <link rel="stylesheet" href="project.css">
+</head>
+<body>
+
+    <div class="matrix-animation-mesh-viewport">
+        <div class="cyber-glow-orb orb-alpha"></div>
+        <div class="cyber-glow-orb orb-beta"></div>
+    </div>
+
+    <div class="app-splash-screen" id="appSplashScreen">
+        <div class="splash-core-content">
+            <div class="splash-logo-container">
+                <i class="fa-solid fa-clapperboard splash-neon-icon"></i>
+            </div>
+            <h1 class="splash-title">Cinema-Hub<span>Hub</span></h1>
+            <p class="splash-subtitle">Initializing Southern Region Multiplex Systems...</p>
+            <div class="splash-loading-track">
+                <div class="splash-loading-bar" id="splashProgressBar"></div>
+            </div>
+        </div>
+    </div>
+
+    <div class="app-login-viewport app-hidden" id="appLoginViewport">
+        <div class="login-card-anchor">
+            <div class="login-header-zone">
+                <i class="fa-solid fa-shield-halved login-glow-badge"></i>
+                <h2>Access Portal</h2>
+                <p>Secure login to unlock global seat booking matrices</p>
+            </div>
+            <form id="secureLoginForm" onsubmit="event.preventDefault();">
+                <div class="form-input-wrapper">
+                    <label><i class="fa-solid fa-envelope"></i>Email-ID</label>
+                    <input type="email" id="loginEmailField" placeholder="Enter identity email..." required value="">
+                </div>
+                <div class="form-input-wrapper">
+                    <label><i class="fa-solid fa-lock"></i> Account Passkey</label>
+                    <div class="password-field-container">
+                        <input type="password" id="loginPasswordField" placeholder="password" required value="">
+                        <i class="fa-solid fa-eye password-toggle-eye-icon" id="togglePasswordEyeIcon"></i>
+                    </div>
+                </div>
+                <button type="submit" class="login-submit-trigger-btn">
+                    <span>Initialize Core Session</span> <i class="fa-solid fa-right-to-bracket"></i>
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <div class="app-main-dashboard app-hidden" id="appMainDashboard">
+        <header class="main-global-header">
+            <div class="brand-identity-hub">
+                <i class="fa-solid fa-clapperboard logo-glow-icon"></i>
+                <h1 class="brand-text">Movie<span>Hub</span></h1>
+            </div>
+            <div class="header-search-control" id="searchBarWrapperNode">
+                <i class="fa-solid fa-magnifying-glass search-accent"></i>
+                <input type="text" id="masterGlobalSearch" placeholder="Search 30 Tamil blockbusters & upcoming releases...">
+            </div>
+            <div class="user-meta-controls">
+                <div class="location-picker-node">
+                    <i class="fa-solid fa-location-dot"></i>
+                    <select id="userRegionSelectorDropdown">
+                        <option value="Tirunelveli">Tirunelveli</option>
+                        <option value="Alangulam">Alangulam</option>
+                        <option value="Ambai">Ambai</option>
+                    </select>
+                </div>
+
+                <button class="history-dashboard-tab-btn" id="profileTriggerBtn">
+                    <i class="fa-solid fa-user"></i> <span>Profile</span>
+                </button>
+
+                <button class="history-dashboard-tab-btn" id="historyTabTriggerBtn">
+                    <i class="fa-solid fa-ticket-membership"></i> <span>My Bookings</span>
+                </button>
+
+                <button class="history-dashboard-tab-btn" id="logoutTriggerBtn">
+                    <i class="fa-solid fa-right-from-bracket"></i> <span>Logout</span>
+                </button>
+            </div>
+        </header>
+
+        <main class="home-catalog-bound">
+            <div id="movieDeckViewPanelContainer">
+                <div class="category-filter-console" id="filterConsoleNode"></div>
+                <h2 class="section-prime-heading">Now Showing & Upcoming Tamil Movies</h2>
+                <div class="catalog-grid-layout" id="catalogTargetNode"></div>
+            </div>
+
+            <div id="bookingHistoryViewPanelContainer" class="app-hidden">
+                <div class="history-section-header-row">
+                    <button class="back-to-catalog-link-btn" id="backToCatalogFromHistoryBtn">
+                        <i class="fa-solid fa-arrow-left"></i> Return to Movie Feed Deck
+                    </button>
+                    <h2 class="section-prime-heading" style="margin-bottom: 0; border: none; padding-left: 0;">Authorized Seating Reservation Logs</h2>
+                </div>
+                <div class="booking-history-records-layout-grid" id="historyRecordsTargetNode"></div>
+            </div>
+        </main>
+    </div>
+
+    <div class="app-seating-standalone-screen app-hidden" id="appSeatingPage">
+        <div class="seating-page-header">
+            <button class="back-to-home-btn" id="closeSeatingPageBtn">
+                <i class="fa-solid fa-arrow-left"></i> Back
+            </button>
+            <div class="seating-selected-movie-info">
+                <h2 id="seatPageMovieTitle">Movie Title</h2>
+                <p id="seatPageMovieGenre">Genre Details</p>
+            </div>
+            <div class="price-badge-header">Secure Multiplex Layout</div>
+        </div>
+
+        <div class="booking-parameter-selection-ribbon">
+            <div class="ribbon-panel-segment">
+                <label><i class="fa-solid fa-building-theater"></i> Screen Space:</label>
+                <select id="theaterSlotSelectorNode"></select>
+            </div>
+            <div class="ribbon-panel-segment">
+                <label><i class="fa-solid fa-calendar-day"></i> Booking Target Timeline Date:</label>
+                <div class="date-chips-scroll-lane" id="dynamicLiveDateSchedulerContainer"></div>
+            </div>
+        </div>
+
+        <div class="seating-workspace-core">
+            <div class="multiplex-auditorium-floor" id="auditoriumFloorNode"></div>
+
+            <div class="cinema-theater-screen-wrapper">
+                <p class="screen-direction-tag">ALL EYES THIS WAY • CINEMA SCREEN IN BACK</p>
+                <div class="real-curved-screen"></div>
+            </div>
+
+            <div class="theater-legend-row">
+                <div class="legend-pill"><div class="pill-box state-avail-platinum"></div> Platinum (₹250)</div>
+                <div class="legend-pill"><div class="pill-box state-avail-gold"></div> Golden (₹180)</div>
+                <div class="legend-pill"><div class="pill-box state-select"></div> Selected</div>
+                <div class="legend-pill"><div class="pill-box state-block"></div> Occupied</div>
+            </div>
+        </div>
+
+        <div class="seating-checkout-sticky-footer">
+            <div class="checkout-summary-metrics">
+                <div class="metric-item">
+                    <span class="m-label">Selected Slots</span>
+                    <span class="m-val" id="footerSeatsCount">0 Seats</span>
+                </div>
+                <div class="metric-item">
+                    <span class="m-label">Gross Aggregate Subtotal</span>
+                    <span class="m-val neon-text-highlight" id="footerGrossTotal">₹0.00</span>
+                </div>
+            </div>
+            <button class="secure-checkout-final-action-btn" id="footerCheckoutBtn" disabled>
+                <i class="fa-solid fa-credit-card"></i> Proceed to Checkout Gateway
+            </button>
+        </div>
+    </div>
+
+    <div class="secure-payment-qr-overlay-container app-hidden" id="securePaymentOverlay">
+        <div class="qr-gateway-card-wrapper">
+            <button class="close-qr-gateway-btn" id="cancelPaymentBtnNode">&times;</button>
+
+            <div class="qr-header-area">
+                <i class="fa-solid fa-vault gateway-neon-glow-shield"></i>
+                <h3>Secure Payment Gateway</h3>
+                <p>Select your preferred transaction routing node</p>
+            </div>
+
+            <div class="payment-methods-grid-selector">
+                <div class="pay-method-tab active-method" id="tabUPIIntent" data-method="upi">
+                    <i class="fa-solid fa-mobile-screen-button"></i>
+                    <span>GPay / PhonePe</span>
+                </div>
+                <div class="pay-method-tab" id="tabQRScan" data-method="qr">
+                    <i class="fa-solid fa-qrcode"></i>
+                    <span>Scan UPI QR</span>
+                </div>
+                <div class="pay-method-tab" id="tabCardPay" data-method="card">
+                    <i class="fa-solid fa-credit-card"></i>
+                    <span>Debit / Credit Card</span>
+                </div>
+            </div>
+
+            <div class="method-divider"></div>
+
+            <div class="method-content-view" id="contentUPIIntent">
+                <p style="font-size: 13px; color: var(--muted-text-slate); margin-bottom: 15px;">Click below to launch your default mobile UPI app layout.</p>
+                <a href="#" id="directUPILinkTrigger" class="gpay-intent-trigger-btn">
+                    <i class="fa-brands fa-google-pay"></i> Pay via UPI App Node
+                </a>
+            </div>
+
+            <div class="method-content-view app-hidden" id="contentQRScan">
+                <div class="live-production-qr-wrapper">
+                    <div id="liveGeneratedQRCodeContainer"></div>
+                </div>
+                <p style="font-size: 12px; color: var(--muted-text-slate);">Scan this dynamic system pixel block using any UPI application.</p>
+            </div>
+
+            <div class="method-content-view app-hidden" id="contentCardPay">
+                <div class="card-inputs-secure-box">
+                    <div class="form-input-wrapper" style="margin-bottom: 12px;">
+                        <input type="text" placeholder="Card Number (16 Digits)" class="card-secure-field">
+                    </div>
+                    <div style="display: flex; gap: 10px;">
+                        <input type="text" placeholder="MM/YY" style="width: 50%;" class="card-secure-field">
+                        <input type="password" placeholder="CVV" style="width: 50%;" class="card-secure-field">
+                    </div>
+                </div>
+            </div>
+
+            <div class="qr-invoice-ledger-summary">
+                <div class="qr-ledger-row"><span>Total Invoice Amount:</span><strong class="neon-text-highlight" id="qrModalTotalLabel">₹0.00</strong></div>
+            </div>
+
+            <div class="payment-polling-simulation-zone">
+                <div class="polling-spinner"></div>
+                <p id="pollingStatusMessage">Awaiting gateway authorization parameters...</p>
+                <button class="sandbox-bypass-btn" id="simulatePaymentScanBtn">Authorize Transaction System</button>
+            </div>
+
+            <p class="gateway-crypto-timer-footer"><i class="fa-solid fa-lock"></i> Session tokens secured via active TLS pipelines.</p>
+        </div>
+    </div>
+
+    <!-- PROFILE DETAILS OVERLAY -->
+    <div class="secure-payment-qr-overlay-container app-hidden" id="profileDetailsOverlay">
+        <div class="qr-gateway-card-wrapper profile-card-wrapper">
+            <button class="close-qr-gateway-btn" id="closeProfileOverlayBtn">&times;</button>
+
+            <div class="profile-avatar-ring">
+                <i class="fa-solid fa-user"></i>
+            </div>
+
+            <h3 class="profile-name-heading" id="profileNameDisplay">Guest User</h3>
+            <p class="profile-email-sub" id="profileEmailDisplay">—</p>
+
+            <div class="profile-stats-row">
+                <div class="profile-stat-block">
+                    <span class="profile-stat-num" id="profileTotalBookings">0</span>
+                    <span class="profile-stat-label">Bookings</span>
+                </div>
+                <div class="profile-stat-block">
+                    <span class="profile-stat-num" id="profileCityDisplay">—</span>
+                    <span class="profile-stat-label">City</span>
+                </div>
+            </div>
+
+            <div class="profile-details-list">
+                <div class="profile-detail-row">
+                    <i class="fa-solid fa-envelope"></i>
+                    <span>Email</span>
+                    <strong id="profileDetailEmail">—</strong>
+                </div>
+                <div class="profile-detail-row">
+                    <i class="fa-solid fa-location-dot"></i>
+                    <span>Preferred City</span>
+                    <strong id="profileDetailCity">—</strong>
+                </div>
+                <div class="profile-detail-row">
+                    <i class="fa-solid fa-calendar-check"></i>
+                    <span>Member Since</span>
+                    <strong id="profileDetailJoined">—</strong>
+                </div>
+            </div>
+
+            <button class="sandbox-bypass-btn" id="profileLogoutFromModalBtn" style="width: 100%; margin-top: 10px;">
+                <i class="fa-solid fa-right-from-bracket"></i> Logout
+            </button>
+        </div>
+    </div>
+
+    <div id="hiddenPrintInvoiceTemplate" class="app-hidden">
+        <div class="multiplex-ticket-pass-sheet">
+            <div class="ticket-header-block">
+                <h2>MOVIEHUB ENTERTAINMENT NETWORKS</h2>
+                <h3>OFFICIAL DIGITAL CINEMA PASS</h3>
+            </div>
+            <div class="ticket-meta-divider">-----------------------------------------</div>
+            <div class="ticket-data-matrix">
+                <p><strong>CINEMATIC ENTRY:</strong> <span id="p-movie">N/A</span></p>
+                <p><strong>DISTRICT REGION:</strong> <span id="p-location">N/A</span></p>
+                <p><strong>MULTIPLEX SCREEN:</strong> <span id="p-theater">N/A</span></p>
+                <p><strong>SCHEDULE TIMELINE:</strong> <span id="p-date">N/A</span></p>
+                <p><strong>AUTHORIZED CHAIRS:</strong> <span id="p-seats">N/A</span></p>
+                <div class="ticket-meta-divider">-----------------------------------------</div>
+                <p class="ticket-grand-total"><strong>TOTAL DEBITED GROSS:</strong> <span id="p-total">₹0.00</span></p>
+            </div>
+            <div class="ticket-meta-divider">-----------------------------------------</div>
+            <div class="ticket-barcode-zone">
+                <div class="mock-barcode-line"></div>
+                <p class="barcode-string-id">LEDGER-TXN-ENTRY-MH2026</p>
+            </div>
+            <p class="ticket-legal-disclaimer">Authorized standard dynamic confirmation entrance pass dashboard registry.</p>
+        </div>
+    </div>
+
+    <script src="project.js"></script>
+</body>
+</html>
